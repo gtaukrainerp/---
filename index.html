@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>ДБР RP Portal</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:#020a06;
+color:#fff;
+overflow-x:hidden;
+}
+
+/* HEADER */
+header{
+padding:60px 20px;
+text-align:center;
+background:radial-gradient(#065c33,#020a06);
+}
+
+h1{
+color:#00ff88;
+font-size:55px;
+text-shadow:0 0 25px #00ff88;
+animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{ text-shadow:0 0 10px #00ff88;}
+to{ text-shadow:0 0 30px #00ff88;}
+}
+
+/* BOXES */
+section{
+padding:30px;
+text-align:center;
+}
+
+.box{
+max-width:520px;
+margin:15px auto;
+background:#0a1f14;
+padding:20px;
+border-radius:12px;
+border:1px solid #00ff88;
+box-shadow:0 0 15px rgba(0,255,136,0.15);
+}
+
+/* INPUTS */
+input,select{
+width:100%;
+padding:10px;
+margin:5px 0;
+border:none;
+border-radius:8px;
+background:#062015;
+color:white;
+outline:none;
+}
+
+button{
+width:100%;
+padding:12px;
+background:#00ff88;
+border:none;
+border-radius:8px;
+font-weight:bold;
+cursor:pointer;
+}
+
+button:hover{
+box-shadow:0 0 15px #00ff88;
+}
+
+/* PROFILE */
+.profile{
+max-width:600px;
+margin:auto;
+background:#0a1f14;
+padding:20px;
+border-radius:12px;
+border:1px solid #00ff88;
+text-align:left;
+}
+
+.label{
+color:#00ff88;
+font-weight:bold;
+}
+
+/* ACCORDION */
+.item{
+max-width:900px;
+margin:10px auto;
+background:#0b1a12;
+border-radius:10px;
+overflow:hidden;
+border:1px solid #00ff88;
+}
+
+.title{
+padding:15px;
+cursor:pointer;
+background:#072012;
+font-weight:bold;
+transition:.3s;
+}
+
+.title:hover{
+background:#0f3a24;
+}
+
+.content{
+max-height:0;
+overflow:hidden;
+transition:0.4s ease;
+padding:0 15px;
+white-space:pre-wrap;
+color:#b6ffda;
+}
+
+.item.active .content{
+max-height:900px;
+padding:15px;
+}
+
+/* BACKGROUND ANIMATION */
+.bg{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+z-index:-1;
+background:radial-gradient(circle at 20% 20%, #064d2b, transparent),
+radial-gradient(circle at 80% 80%, #062a1b, transparent);
+animation:move 10s infinite alternate;
+}
+
+@keyframes move{
+0%{transform:scale(1);}
+100%{transform:scale(1.2);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<header>
+<h1>ДБР RP PORTAL</h1>
+<p>Державне Бюро Розслідувань</p>
+</header>
+
+<!-- REGISTER -->
+<section id="registerSection">
+<div class="box">
+<h2>📝 Реєстрація</h2>
+
+<input id="name" placeholder="Ім'я та прізвище">
+<input id="rank" placeholder="Звання">
+<input id="badge" placeholder="Номер жетона">
+<input id="car" placeholder="Номер авто">
+<input id="botnick" placeholder="Нік для бота">
+<input id="password" type="password" placeholder="Пароль">
+
+<button onclick="register()">Зареєструватись</button>
+</div>
+</section>
+
+<!-- LOGIN -->
+<section>
+<div class="box">
+<h2>🔐 Вхід</h2>
+
+<input id="loginNick" placeholder="Нік для бота">
+<input id="loginPass" type="password" placeholder="Пароль">
+
+<button onclick="login()">Увійти</button>
+</div>
+</section>
+
+<!-- PROFILE -->
+<section>
+<div id="profile" class="profile" style="display:none">
+
+<h2>👮 Профіль ДБР</h2>
+
+<p><span class="label">Ім'я:</span> <span id="p_name"></span></p>
+<p><span class="label">Звання:</span> <span id="p_rank"></span></p>
+<p><span class="label">Жетон:</span> <span id="p_badge"></span></p>
+<p><span class="label">Авто:</span> <span id="p_car"></span></p>
+<p><span class="label">Нік бота:</span> <span id="p_bot"></span></p>
+
+<button onclick="logout()">Вийти</button>
+</div>
+</section>
+
+<!-- RULES -->
+<section>
+
+<div class="item">
+<div class="title">📊 СИСТЕМА БАЛІВ</div>
+<div class="content">
+🏋️ +1 Тренування  
+📑 +2 Документи  
+💰 +3 Хабарники  
+🔫 +2 Затримання  
+🚓 +3 Спецоперації  
+🧠 +1 Допомога  
+⏱ +1 Актив  
+📢 +2 Ініціатива  
+🤝 +1 Команда  
+📝 +3 Справи  
+</div>
+</div>
+
+<div class="item">
+<div class="title">📈 ПІДВИЩЕННЯ</div>
+<div class="content">
+🎓 Учень → Рядовий  
+🪖 Рядовий → Капрал 600 EXP  
+🎖 Капрал → Сержант 850 EXP  
+🔹 Сержант → Ст. сержант 1200 EXP  
+🔸 Ст. сержант → Офіцер 1400 EXP  
+</div>
+</div>
